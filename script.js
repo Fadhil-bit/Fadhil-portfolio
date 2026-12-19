@@ -15,14 +15,17 @@ document.querySelectorAll(".nav-links a").forEach((link) => {
 
 document.getElementById("year").textContent = new Date().getFullYear();
 
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.12 },
+);
 
 document.querySelectorAll(".reveal, .content-section").forEach((section) => {
   section.classList.add("reveal");
@@ -39,5 +42,7 @@ document.querySelectorAll(".project-card").forEach((card) => {
       card.style.transform = `perspective(700px) rotateY(${x * 5}deg) rotateX(${-y * 5}deg) translateY(-4px)`;
     }
   });
-  card.addEventListener("pointerleave", () => { card.style.transform = ""; });
+  card.addEventListener("pointerleave", () => {
+    card.style.transform = "";
+  });
 });
